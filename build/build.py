@@ -173,9 +173,9 @@ def fetch(url):
 def main():
     out_path = sys.argv[1] if len(sys.argv) > 1 else "ublockplus-samsung.txt"
     # Reglas de diagnóstico: permiten comprobar desde el móvil que la lista
-    # está cargada (example.com sin título) y que el bloqueo de páginas
+    # está cargada (example.com sin el icono del libro) y que el bloqueo de páginas
     # funciona (example.net bloqueada).
-    rules = {"example.com##h1": None, "||example.net^$document": None}
+    rules = {"example.com##svg": None, "||example.net^$document": None}
     hosts = {}
     report = []
     for name, url, mode in SOURCES:
