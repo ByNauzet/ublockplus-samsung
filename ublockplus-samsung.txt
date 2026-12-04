@@ -2,9 +2,9 @@
 ! Title: uBlock Plus para Samsung
 ! Description: Anuncios, pop-ups y molestias. Generada a partir de uBlock Origin, AdGuard, HaGeZi y EasyList.
 ! Expires: 1 days
-! Version: 202612042149
-! Last modified: 04 Dec 2026 21:49 UTC
-! Reglas: 202337
+! Version: 202612042159
+! Last modified: 04 Dec 2026 21:59 UTC
+! Reglas: 202339
 ! Fuentes:
 ! - HaGeZi Pop-Up Ads: 71645 reglas
 ! - AdGuard Popups: 16311 reglas
@@ -24,9 +24,9 @@
 ! - uBO annoyances cookies: 145 reglas
 ! - uBO annoyances others: 628 reglas
 ! - EasyList (dominios): solo dominios
-! - Pop-ups modo reforzado: 75768 dominios
+! - Pop-ups modo reforzado: 75770 dominios
 !
-example.com##h1
+example.com##svg
 ||example.net^$document
 ||0.07c225f3.online^
 ||9.07c225f3.online^
@@ -74269,7 +74269,7 @@ mynet.com##.timeline-sticky-div
 shopback.com##div[data-ui-element-name="extension_installation"]
 feastables.com##.profile-capture-section
 repubblica.it##gdwc-video-component[type="sticky"] > div.video-frame__wrapper
-app.mail.ru,octavius.mail.ru##.setting-promo
+e.mail.ru,octavius.mail.ru##.setting-promo
 matsukiyococokara-online.com##.sg_footerfixed
 pngtree.com###__lazy > astro-island + div[class^="_"][style^="color:"]
 vox.com,theverge.com##body:not([style*="overflow: hidden;"]) div#zephr-footer-container
@@ -74373,7 +74373,7 @@ carwow.co.uk##.promotion-bottom-banner
 shop.sweetsvillage.com###hs-web-interactives-top-anchor
 txbiz.tv-tokyo.co.jp##.live-noti-items
 brittneystandardwestern.com##.guestMode
-app.mail.ru,octavius.mail.ru###octavius-tooltip-widget-tamagotchi-header
+e.mail.ru,octavius.mail.ru###octavius-tooltip-widget-tamagotchi-header
 mega.nz##.anouncement
 ||exactdn.com/wp-content/themes/linxas/js/popup.js$domain=linxas.shop
 udn.com##.udn--event__holder
@@ -74381,7 +74381,7 @@ nownews.com##.event-holder
 moneyplace.io##.bf-line
 moneyplace.io##.bf-badge
 trip.com###h5_gg_prompt_parent_id
-app.mail.ru,octavius.mail.ru###octavius-notify-third-party-analytics-data
+e.mail.ru,octavius.mail.ru###octavius-notify-third-party-analytics-data
 quotidianodipuglia.it###mp-placeholder
 ok.ru###hook_Block_FixedPromoBanner
 xmtrading.com###risk-block
@@ -199387,6 +199387,7 @@ webtoons.com##.ly_wrap
 ||ragakxzz.in^$document
 ||ragckcvjwcgos.com^$document
 ||rahikhjwtcyivf.com^$document
+||rainviolet.com^$document
 ||raqtyigxkx.com^$document
 ||rarvalrh.in^$document
 ||ravm.tv^$document
@@ -199746,6 +199747,7 @@ webtoons.com##.ly_wrap
 ||ubqmwnbcbc.com^$document
 ||ubva-defender.pro^$document
 ||ucdwxztp.com^$document
+||ucgmhokxghmfd.online^$document
 ||uchbwsudh.com^$document
 ||ucjifbmrewglmh.com^$document
 ||ucsnddigmtwoe.space^$document
