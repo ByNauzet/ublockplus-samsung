@@ -2,9 +2,9 @@
 ! Title: uBlock Plus para Samsung
 ! Description: Anuncios, pop-ups y molestias. Generada a partir de uBlock Origin, AdGuard, HaGeZi y EasyList.
 ! Expires: 1 days
-! Version: 202612042111
-! Last modified: 04 Dec 2026 21:11 UTC
-! Reglas: 202321
+! Version: 202612042149
+! Last modified: 04 Dec 2026 21:49 UTC
+! Reglas: 202337
 ! Fuentes:
 ! - HaGeZi Pop-Up Ads: 71645 reglas
 ! - AdGuard Popups: 16311 reglas
@@ -24,8 +24,10 @@
 ! - uBO annoyances cookies: 145 reglas
 ! - uBO annoyances others: 628 reglas
 ! - EasyList (dominios): solo dominios
-! - Pop-ups modo reforzado: 75754 dominios
+! - Pop-ups modo reforzado: 75768 dominios
 !
+example.com##h1
+||example.net^$document
 ||0.07c225f3.online^
 ||9.07c225f3.online^
 ||ads.123net.jp^
@@ -197627,6 +197629,7 @@ webtoons.com##.ly_wrap
 ||aqpkokeeyyncfl.com^$document
 ||aqwlfirubpuk.in^$document
 ||arbattadr.in^$document
+||arborssarongoilman.cyou^$document
 ||argugzlcrelra.site^$document
 ||arid-leadership.pro^$document
 ||arlcumwyzkijq.site^$document
@@ -197697,6 +197700,7 @@ webtoons.com##.ly_wrap
 ||baevzfhd.com^$document
 ||bajorbriwza.in^$document
 ||bajrgcgpxk.com^$document
+||bannacksubfeu.cyou^$document
 ||barren-struggle.pro^$document
 ||baukhutocm.com^$document
 ||bawarnojtsa.in^$document
@@ -197802,6 +197806,7 @@ webtoons.com##.ly_wrap
 ||byoxcmxcprhztn.com^$document
 ||bzpnhlysdnfmq.com^$document
 ||bzux-protect.pro^$document
+||c1mk1oe9jo3hz2hp.rest^$document
 ||cachoustalls.cyou^$document
 ||cafgicaktb.in^$document
 ||caflqgwseqq.com^$document
@@ -197927,6 +197932,7 @@ webtoons.com##.ly_wrap
 ||dapsujahh.in^$document
 ||daqsvmdrgchu.com^$document
 ||darxriodt.in^$document
+||davitsasin.rest^$document
 ||dazzling-bed.pro^$document
 ||dazzlingdelay.com^$document
 ||dbijezouim.com^$document
@@ -198087,6 +198093,7 @@ webtoons.com##.ly_wrap
 ||enwawvap.com^$document
 ||enylukombwf.com^$document
 ||eohnvfkxzsrrp.com^$document
+||eooqgmeyshwkm.site^$document
 ||epicgameshubham.com^$document
 ||epkcadlnmofbt.website^$document
 ||epxniaadddb.com^$document
@@ -198229,6 +198236,7 @@ webtoons.com##.ly_wrap
 ||fvlhshpmjnrck.website^$document
 ||fvojvsrvvywup.site^$document
 ||fwmrm.net^$document
+||fwnvfwpa.com^$document
 ||fwukmbgxoir.com^$document
 ||fxdphfxmrz.com^$document
 ||fxeludoiwsbzi.space^$document
@@ -198244,6 +198252,7 @@ webtoons.com##.ly_wrap
 ||gadnsohyud.com^$document
 ||galpcdlrs.com^$document
 ||gapasjodvjul.in^$document
+||garoberat.cyou^$document
 ||gathersguidon.qpon^$document
 ||gbewahozxl.com^$document
 ||gbyzknuej.com^$document
@@ -198374,6 +198383,7 @@ webtoons.com##.ly_wrap
 ||hdwrpxwree.com^$document
 ||hdzegfjk.com^$document
 ||hemylmepsmnq.com^$document
+||hfgrhaczrhyet.site^$document
 ||hficukpfywa.in^$document
 ||hfikijarghc.in^$document
 ||hfnfoupaytndf.space^$document
@@ -198779,6 +198789,7 @@ webtoons.com##.ly_wrap
 ||lmwlzjoq.com^$document
 ||lnfksfxtuojmk.site^$document
 ||loadercdn.com^$document
+||loaninlams.click^$document
 ||lomftcighpn.com^$document
 ||loose-test.pro^$document
 ||loosebasis.com^$document
@@ -199135,6 +199146,7 @@ webtoons.com##.ly_wrap
 ||outbuzzhistiemonied.cyou^$document
 ||outstandingtelephone.pro^$document
 ||overdue-share.pro^$document
+||overseawull.cfd^$document
 ||ovgadhtcyvak.in^$document
 ||ovklmkubddqmi.com^$document
 ||ovpniyavjvob.com^$document
@@ -199799,6 +199811,7 @@ webtoons.com##.ly_wrap
 ||uultxrcyrqjon.com^$document
 ||uumpciisuya.com^$document
 ||uuswphqtty.com^$document
+||uuvcbzbbfpbxu.space^$document
 ||uuzkcflc.com^$document
 ||uvceferhfwug.com^$document
 ||uvzh-defender.pro^$document
@@ -199857,6 +199870,7 @@ webtoons.com##.ly_wrap
 ||vihfamofxa.in^$document
 ||villainous-track.pro^$document
 ||vintagephilipnostrils.com^$document
+||violandtested.cfd^$document
 ||vipdine.space^$document
 ||virtuous-carry.pro^$document
 ||vitalbreak.pro^$document
@@ -199913,6 +199927,7 @@ webtoons.com##.ly_wrap
 ||vxjkzdzvas.com^$document
 ||vyeqerkexpebzd.com^$document
 ||vyeuqdytjkjt.com^$document
+||vyqrvpjqrdvrv.space^$document
 ||vz.7vid.net^$document
 ||vziacskfiq.in^$document
 ||vzmmlnlafhbxgz.com^$document
@@ -200085,6 +200100,7 @@ webtoons.com##.ly_wrap
 ||xrfm1oenzrrf5bknnpl.rest^$document
 ||xrghhenchuigi.com^$document
 ||xrmfyhprjurpt.com^$document
+||xrmo8f2ji3ci4i.cfd^$document
 ||xsbdujkox.com^$document
 ||xschnnbbciyvq.com^$document
 ||xsmnkwolsmvjim.com^$document
