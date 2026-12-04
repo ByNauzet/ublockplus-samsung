@@ -1,0 +1,41 @@
+name: Actualizar lista
+
+on:
+  schedule:
+    - cron: "17 4 * * *"   # todos los días a las 04:17 UTC
+  workflow_dispatch:        # botón para lanzarla a mano
+  push:
+    paths:
+      - "build/**"
+      - ".github/workflows/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-lista
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generar lista
+        run: python3 build/build.py ublockplus-samsung.txt
+      - name: Publicar si ha cambiado
+        run: |
+          # Ignora la cabecera (fecha/versión) al comparar
+          if git diff --quiet -I '^! (Version|Last modified|Reglas|- )' -- ublockplus-samsung.txt 2>/dev/null && git ls-files --error-unmatch ublockplus-samsung.txt >/dev/null 2>&1; then
+            echo "Sin cambios reales."
+            exit 0
+          fi
+          git config user.name "uBlock Plus bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add ublockplus-samsung.txt
+          git commit -m "Lista actualizada $(date -u +%Y-%m-%d)"
+          git push
