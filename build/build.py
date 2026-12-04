@@ -14,10 +14,16 @@ import urllib.request
 
 UBO = "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/"
 AG = "https://filters.adtidy.org/extension/ublock/filters/"
+# Versiones de AdGuard optimizadas para bloqueadores de Samsung Internet
+AGCB = "https://filters.adtidy.org/extension/android-content-blocker/filters/"
 
 # (nombre, url, modo)  modo: "all" = todas las reglas válidas,
 #                            "hosts" = solo se usa para sacar dominios de publicidad
 SOURCES = [
+    ("AdGuard Base (Samsung)", AGCB + "2_optimized.txt", "all"),
+    ("AdGuard Annoyances (Samsung)", AGCB + "14_optimized.txt", "all"),
+    ("AdGuard Mobile Ads (Samsung)", AGCB + "11_optimized.txt", "all"),
+    ("AdGuard Español (Samsung)", AGCB + "9_optimized.txt", "all"),
     ("HaGeZi Pop-Up Ads", "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/popupads.txt", "all"),
     ("AdGuard Popups", AG + "19.txt", "all"),
     ("AdGuard Español/Portugués", AG + "9.txt", "all"),
@@ -35,7 +41,6 @@ SOURCES = [
     ("uBO unbreak", UBO + "unbreak.txt", "all"),
     ("uBO annoyances cookies", UBO + "annoyances-cookies.txt", "all"),
     ("uBO annoyances others", UBO + "annoyances-others.txt", "all"),
-    ("EasyList (dominios)", "https://easylist.to/easylist/easylist.txt", "hosts"),
 ]
 
 BAD_MARKERS = [
@@ -172,10 +177,7 @@ def fetch(url):
 
 def main():
     out_path = sys.argv[1] if len(sys.argv) > 1 else "ublockplus-samsung.txt"
-    # Reglas de diagnóstico: permiten comprobar desde el móvil que la lista
-    # está cargada (example.com sin el icono del libro) y que el bloqueo de páginas
-    # funciona (example.net bloqueada).
-    rules = {"example.com##svg": None, "||example.net^$document": None}
+    rules = {}          # dict para mantener orden y quitar duplicados
     hosts = {}
     report = []
     for name, url, mode in SOURCES:
@@ -196,15 +198,9 @@ def main():
         report.append(f"! - {name}: {n} reglas" if mode == "all" else f"! - {name}: solo dominios")
         print(f"[ok] {name}: +{n}", file=sys.stderr)
 
-    # Pop-ups modo reforzado: los dominios de publicidad no pueden abrirse
-    # como página (pestañas que salen al pulsar "play").
-    reinforced = 0
-    for h in hosts:
-        r = f"||{h}^$document"
-        if r not in rules:
-            rules[r] = None
-            reinforced += 1
-    report.append(f"! - Pop-ups modo reforzado: {reinforced} dominios")
+    # Nota: las reglas $document (bloquear la página entera) no llegan a
+    # Samsung a través de ABP, así que no se generan; los pop-ups se cortan
+    # bloqueando los scripts que los abren.
 
     if len(rules) < 50000:
         print(f"Lista sospechosamente pequeña ({len(rules)}); no se sobrescribe.", file=sys.stderr)
@@ -214,7 +210,7 @@ def main():
     header = [
         "[Adblock Plus 2.0]",
         "! Title: uBlock Plus para Samsung",
-        "! Description: Anuncios, pop-ups y molestias. Generada a partir de uBlock Origin, AdGuard, HaGeZi y EasyList.",
+        "! Description: Anuncios, pop-ups y molestias. Generada a partir de AdGuard, uBlock Origin y HaGeZi.",
         "! Expires: 1 days",
         f"! Version: {now:%Y%m%d%H%M}",
         f"! Last modified: {now:%d %b %Y %H:%M} UTC",
