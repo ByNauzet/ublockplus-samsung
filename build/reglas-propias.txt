@@ -1,0 +1,9 @@
+! Reglas propias de uBlock Plus para Samsung (una por línea).
+! Se añaden tal cual al principio de la lista.
+!
+! Red publicitaria AdAngle (jkanime y similares): banners incrustados
+##[id^="adangle-"]
+##ins[id^="ins-"]
+##ins.604c7625
+||agl003.com^
+||eruptcapone.com^

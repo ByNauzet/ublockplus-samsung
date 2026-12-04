@@ -43,6 +43,18 @@ SOURCES = [
     ("uBO annoyances others", UBO + "annoyances-others.txt", "all"),
 ]
 
+# Reglas propias: build/reglas-propias.txt (una por línea, se añaden tal cual)
+OWN_RULES_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reglas-propias.txt")
+
+
+def own_rules():
+    try:
+        with open(OWN_RULES_FILE, encoding="utf-8") as f:
+            return [l.strip() for l in f if l.strip() and not l.startswith("!")]
+    except OSError:
+        return []
+
+
 BAD_MARKERS = [
     "##+js(", "#@#+js(", "#%#", "#@%#", "#$#", "#@$#", "#?#", "#@?#",
     "$$", "$@$", "##^", "#@#^",
@@ -177,7 +189,7 @@ def fetch(url):
 
 def main():
     out_path = sys.argv[1] if len(sys.argv) > 1 else "ublockplus-samsung.txt"
-    rules = {}          # dict para mantener orden y quitar duplicados
+    rules = {r: None for r in own_rules()}  # dict: mantiene orden y quita duplicados
     hosts = {}
     report = []
     for name, url, mode in SOURCES:
