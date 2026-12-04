@@ -172,7 +172,10 @@ def fetch(url):
 
 def main():
     out_path = sys.argv[1] if len(sys.argv) > 1 else "ublockplus-samsung.txt"
-    rules = {}          # dict para mantener orden y quitar duplicados
+    # Reglas de diagnóstico: permiten comprobar desde el móvil que la lista
+    # está cargada (example.com sin título) y que el bloqueo de páginas
+    # funciona (example.net bloqueada).
+    rules = {"example.com##h1": None, "||example.net^$document": None}
     hosts = {}
     report = []
     for name, url, mode in SOURCES:
