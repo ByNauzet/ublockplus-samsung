@@ -2,11 +2,11 @@
 ! Title: uBlock Plus para Samsung
 ! Description: Anuncios, pop-ups y molestias. Generada a partir de AdGuard, uBlock Origin y HaGeZi.
 ! Expires: 1 days
-! Version: 202612042204
-! Last modified: 04 Dec 2026 22:04 UTC
-! Reglas: 157584
+! Version: 202612042212
+! Last modified: 04 Dec 2026 22:12 UTC
+! Reglas: 157588
 ! Fuentes:
-! - AdGuard Base (Samsung): 38531 reglas
+! - AdGuard Base (Samsung): 38530 reglas
 ! - AdGuard Annoyances (Samsung): 22496 reglas
 ! - AdGuard Mobile Ads (Samsung): 6538 reglas
 ! - AdGuard Español (Samsung): 4643 reglas
@@ -28,6 +28,11 @@
 ! - uBO annoyances cookies: 143 reglas
 ! - uBO annoyances others: 618 reglas
 !
+##[id^="adangle-"]
+##ins[id^="ins-"]
+##ins.604c7625
+||agl003.com^
+||eruptcapone.com^
 ||rsrgkzgjaoxwo.website^
 ||ember-static.xyz^
 ||velvetrill.xyz^
@@ -114,7 +119,6 @@
 ||raggedapproaching.com^
 ||affectionatestorage.com^
 ||stackup-ai.com^
-||agl003.com^
 ||cloudfrant.net^
 ||nervousstroke.com^
 ||new-split.com^
